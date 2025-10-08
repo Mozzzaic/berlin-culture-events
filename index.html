@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events Berlin - Musique & Culture</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { 
+      color: white; 
+      text-align: center; 
+      font-size: 48px;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .events-grid { 
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+    .event { 
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .event:hover { transform: translateY(-5px); }
+    .event h2 { 
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+    .event-info { 
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+    .event-info div { margin: 8px 0; }
+    .price { 
+      color: #27ae60;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .description { 
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+    .genre-tag {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-right: 5px;
+      margin-top: 10px;
+    }
+    .thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+  </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎵 Events à Berlin</h1>
+      <div class="events-grid">
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/berghain-klubnacht.jpg" alt="Klubnacht: Techno Marathon">
+          <h2>Klubnacht: Techno Marathon</h2>
+          <div class="event-info">
+            <div>📅 6 juin 2025 à 23:00</div>
+            <div>📍 Berghain</div>
+            <div>💰 <span class="price">20€</span></div>
+            <div>👥 Capacité: 1500 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Techno</span><span class="genre-tag">House</span>          </div>
+          <div class="description">The legendary weekend marathon at Berghain with multiple floors and international DJs</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/klock-dettmann.jpg" alt="Ben Klock & Marcel Dettmann">
+          <h2>Ben Klock & Marcel Dettmann</h2>
+          <div class="event-info">
+            <div>📅 13 juin 2025 à 00:00</div>
+            <div>📍 Berghain</div>
+            <div>💰 <span class="price">18€</span></div>
+            <div>👥 Capacité: 1500 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Techno</span><span class="genre-tag">Minimal</span>          </div>
+          <div class="description">Resident DJs Ben Klock and Marcel Dettmann present a special back-to-back set</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/watergate-showcase.jpg" alt="Watergate Showcase">
+          <h2>Watergate Showcase</h2>
+          <div class="event-info">
+            <div>📅 9 juin 2025 à 22:00</div>
+            <div>📍 Watergate</div>
+            <div>💰 <span class="price">15€</span></div>
+            <div>👥 Capacité: 400 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">House</span><span class="genre-tag">Techno</span>          </div>
+          <div class="description">Monthly showcase featuring Watergate residents and special guests on the Spree</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/philharmonic-beethoven.jpg" alt="Berlin Philharmonic: Beethoven Symphony No. 9">
+          <h2>Berlin Philharmonic: Beethoven Symphony No. 9</h2>
+          <div class="event-info">
+            <div>📅 21 juin 2025 à 20:00</div>
+            <div>📍 Philharmonie Berlin</div>
+            <div>💰 <span class="price">45-120€</span></div>
+            <div>👥 Capacité: 2440 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Classical</span>          </div>
+          <div class="description">Berliner Philharmoniker performs Beethoven's iconic 9th Symphony conducted by Kirill Petrenko</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/casualties-so36.jpg" alt="Punk Rock Night with The Casualties">
+          <h2>Punk Rock Night with The Casualties</h2>
+          <div class="event-info">
+            <div>📅 16 juin 2025 à 21:00</div>
+            <div>📍 SO36</div>
+            <div>💰 <span class="price">12€</span></div>
+            <div>👥 Capacité: 600 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Punk</span>          </div>
+          <div class="description">Legendary punk band The Casualties live at the iconic SO36 venue</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/sisyphos-openair.jpg" alt="Sisyphos Open Air">
+          <h2>Sisyphos Open Air</h2>
+          <div class="event-info">
+            <div>📅 1 juillet 2025 à 14:00</div>
+            <div>📍 Sisyphos</div>
+            <div>💰 <span class="price">25€</span></div>
+            <div>👥 Capacité: 2000 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Techno</span><span class="genre-tag">House</span><span class="genre-tag">Electro</span>          </div>
+          <div class="description">All-day open-air party in the legendary Sisyphos garden with multiple stages</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/tresor-30.jpg" alt="Tresor 30th Anniversary">
+          <h2>Tresor 30th Anniversary</h2>
+          <div class="event-info">
+            <div>📅 16 juillet 2025 à 23:30</div>
+            <div>📍 Tresor</div>
+            <div>💰 <span class="price">22€</span></div>
+            <div>👥 Capacité: 750 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Techno</span><span class="genre-tag">Electro</span>          </div>
+          <div class="description">Celebrating 30 years of Tresor with original residents and special guests</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/jon-hopkins.jpg" alt="Ambient Soundscapes: Jon Hopkins">
+          <h2>Ambient Soundscapes: Jon Hopkins</h2>
+          <div class="event-info">
+            <div>📅 19 juin 2025 à 19:00</div>
+            <div>📍 RSO.Berlin</div>
+            <div>💰 <span class="price">35€</span></div>
+            <div>👥 Capacité: 300 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Ambient</span>          </div>
+          <div class="description">Intimate ambient performance by Jon Hopkins in the acoustically perfect RSO space</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/jazz-garden.jpg" alt="Jazz in the Garden">
+          <h2>Jazz in the Garden</h2>
+          <div class="event-info">
+            <div>📅 26 juin 2025 à 18:30</div>
+            <div>📍 RSO.Berlin</div>
+            <div>💰 <span class="price">28€</span></div>
+            <div>👥 Capacité: 300 personnes</div>
+          </div>
+          <div>
+<span class="genre-tag">Jazz</span>          </div>
+          <div class="description">Summer jazz series in the beautiful courtyard of RSO.Berlin</div>
+        </div>
+        <div class="event">
+          <img class="thumb" src="https://example.com/images/funkhaus-festival.jpg" alt="Funkhaus Festival 2025">
+          <h2>Funkhaus Festival 2025</h2>
+          <div class="event-info">
+            <div>📅 31 juillet 2025 à 12:00</div>
+            <div>📍 Funkhaus Berlin</div>
+            <div>💰 <span class="price">80€ (3-day pass)</span></div>
+            <div>👥 Capacité: 5000 personnes</div>
+          </div>
+          <div>
+          </div>
+          <div class="description">Multi-day festival celebrating electronic music in the historic Funkhaus complex</div>
+        </div>
+      </div>
+    </div>
+  </body>
+  </html>

@@ -77,6 +77,160 @@ def parse_french_date(value)
   nil
 end
 
+### --- Génération de la page HTML ---
+puts "\n🎨 Génération de la page HTML..."
+
+# Construire un mapping: titre d'événement -> [genres]
+event_to_genres = Hash.new { |h, k| h[k] = [] }
+event_genres_rows.each do |row|
+  ev = strip_notion(row['Event'])
+  gn = strip_notion(row['Genre'])
+  next if ev.nil? || gn.nil?
+  event_to_genres[ev] << gn
+end
+
+html = <<-HTML
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events Berlin - Musique & Culture</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { 
+      color: white; 
+      text-align: center; 
+      font-size: 48px;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .events-grid { 
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+    .event { 
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .event:hover { transform: translateY(-5px); }
+    .event h2 { 
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+    .event-info { 
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+    .event-info div { margin: 8px 0; }
+    .price { 
+      color: #27ae60;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .description { 
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+    .genre-tag {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-right: 5px;
+      margin-top: 10px;
+    }
+    .thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+  </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎵 Events à Berlin</h1>
+      <div class="events-grid">
+  HTML
+
+# Trier les événements par date (utilise le parseur FR; met en dernier si date invalide)
+sorted_events = events.sort_by do |e|
+  d = parse_french_date(e['Date'])
+  d || Date.new(9999, 12, 31)
+end
+
+# Rendre toutes les cartes d'événements
+sorted_events.each do |event|
+  title = event['Title']
+  next if title.nil? || title.strip.empty?
+
+  date = event['Date']
+  time = event['Time']
+  price = event['Price']
+  capacity = event['Capacity']
+  description = event['Description']
+  image_url = event['Image URL']
+
+  venue_name = strip_notion(event['Venue'])
+  venue_row = venues_rows.find { |v| v['Name'] == venue_name }
+
+  genres_for_event = event_to_genres[title] || []
+
+  html << <<-EVENT
+        <div class="event">
+          #{image_url && !image_url.empty? ? "<img class=\"thumb\" src=\"#{image_url}\" alt=\"#{title}\">" : ""}
+          <h2>#{title}</h2>
+          <div class="event-info">
+            <div>📅 #{date}#{time && !time.empty? ? " à #{time}" : ""}</div>
+            <div>📍 #{venue_row ? venue_row['Name'] : (venue_name || 'Lieu à confirmer')}</div>
+            <div>💰 <span class="price">#{price}</span></div>
+            <div>👥 Capacité: #{capacity} personnes</div>
+          </div>
+          <div>
+  EVENT
+
+  genres_for_event.uniq.each do |g|
+    html << "<span class=\"genre-tag\">#{g}</span>"
+  end
+
+  html << <<-EVENT
+          </div>
+          <div class="description">#{description}</div>
+        </div>
+  EVENT
+end
+
+html << <<-HTML
+      </div>
+    </div>
+  </body>
+  </html>
+HTML
+
+File.write('/Users/davidpinheiro/Desktop/projet-events-berlin/index.html', html)
+puts "✅ Fichier index.html généré avec succès !"
+puts "🌐 Ouvre-le dans ton navigateur : open index.html"
+
 # Filtrer uniquement les événements à venir
 today = Date.today
 
